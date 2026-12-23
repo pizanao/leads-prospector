@@ -1,6 +1,6 @@
-# Leads Prospector (`leads-prospector`) - Radar de Leads, Gestão Comercial & Controle de Acesso (RBAC)
+# Leads Prospector - Radar de Leads, Gestão Comercial & Controle de Acesso (RBAC)
 
-Sistema integrado de **Gestão Comercial, Controle de Acesso por Perfis & Grupos, Prospecção Geo-Localizada e Expansão de Infraestrutura Óptica B2B** em Campo Grande - MS.
+Sistema integrado de **Gestão Comercial, Controle de Acesso por Perfis & Grupos, Prospecção Geo-Localizada B2B** em Campo Grande - MS.
 
 Desenvolvido em **Python 3.11+ e Flask 3**, o sistema integra **Controle de Acesso RBAC**, **Inteligência Artificial (AIsa e Gemini)**, dados geográficos oficiais do **SISGRAN / PLANURB**, mais de **463.000 feições urbanas** (bairros, imóveis e loteamentos) com indexação espacial **R*Tree** no SQLite e uma base de **158.558 empresas da Receita Federal do Brasil**.
 
@@ -116,19 +116,26 @@ flowchart TD
 
 ---
 
-## Instalação Rápida com `setup.sh`
+## Instalação Rápida com `setup.sh` no Linux
 
 ```bash
-# 1. Dar permissão de execução:
+# 1. Clone o repositorio :
+git clone https://github.com/pizanao/leads-prospector
+cd leads-prospector
+
+# 2. Dar permissão de execução:
 chmod +x setup.sh
 
-# 2. Executar a instalação automática (cria venv, dependências, banco e seed):
+# 3. Executar a instalação automática (cria venv, dependências, banco e seed):
 ./setup.sh
 
-# 3. Ativar o ambiente e iniciar a aplicação:
-source .venv/bin/activate
-flask run --host=0.0.0.0 --port=5000
+# 4. Ativar o ambiente e iniciar a aplicação:
+# -  Utilize o usuario e senha padrão gerado pelo setup e exibido ao final do log de execução
+./run.sh
+
+Acesse : http://127.0.0.1:5000
 ```
+
 
 ### Credenciais de Acesso Exibidas ao Final do Setup
 
@@ -139,6 +146,9 @@ Ao concluir a instalação, o `setup.sh` exibe um resumo final destacado com os 
 | **Administrador** | `admin` | *Exibida no resumo final* | Gerada dinamicamente ou definida via `SEED_ADMIN_PASSWORD=... ./setup.sh` |
 | **Líder Técnico** | `lider.tecnico` | `Lider#2026` | Supervisão técnica e aprovação operacional |
 | **Agente Comercial** | `agente.comercial` | `Agente#2026` | Operação de prospecção e abordagem WhatsApp |
+
+
+![img.png](assets/img.png)
 
 ---
 
